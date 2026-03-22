@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refinr AI Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#93c5fd"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="logo-title">Refinr AI</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        Settings
+      </button>
+      <button class="tab" data-tab="prompts">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        Prompts
+      </button>
+    </nav>
+
+    <!-- Settings Tab -->
+    <section id="tab-settings" class="tab-content active">
+      <div class="field">
+        <label class="label" for="apiProvider">AI Provider</label>
+        <select id="apiProvider" class="select">
+          <option value="groq">Groq (Llama 3.3 70B) — Free, no billing</option>
+          <option value="gemini">Google Gemini (2.0 Flash) — Requires billing</option>
+          <option value="openai">OpenAI (GPT-4o mini) — Paid</option>
+        </select>
+        <span class="hint">💡 Groq is recommended — generous free tier, no credit card needed. Get a key at <a href="https://console.groq.com/keys" target="_blank" style="color: #a5b4fc;">console.groq.com/keys</a></span>
+      </div>
+
+      <div class="field">
+        <label class="label" for="apiKey">API Key</label>
+        <div class="input-wrapper">
+          <input type="password" id="apiKey" class="input" placeholder="sk-..." autocomplete="off">
+          <button class="toggle-visibility" id="toggleKey" title="Show/Hide">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <span class="hint">Your key is stored locally and never shared.</span>
+      </div>
+
+      <button id="saveSettings" class="save-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Save Settings
+      </button>
+    </section>
+
+    <!-- Prompts Tab -->
+    <section id="tab-prompts" class="tab-content">
+      <div class="field">
+        <label class="label" for="grammarPrompt">
+          Grammar Fix Prompt
+          <button class="reset-btn" data-target="grammarPrompt" title="Reset to default">↺</button>
+        </label>
+        <textarea id="grammarPrompt" class="textarea" rows="4" placeholder="System prompt for grammar fixing..."></textarea>
+      </div>
+
+      <div class="field">
+        <label class="label" for="rephrasePrompt">
+          Rephrase Prompt
+          <button class="reset-btn" data-target="rephrasePrompt" title="Reset to default">↺</button>
+        </label>
+        <textarea id="rephrasePrompt" class="textarea" rows="4" placeholder="System prompt for rephrasing..."></textarea>
+      </div>
+
+      <button id="savePrompts" class="save-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Save Prompts
+      </button>
+    </section>
+
+    <!-- Status Bar -->
+    <div class="status-bar" id="statusBar"></div>
+
+    <!-- How to Use -->
+    <footer class="footer">
+      <p class="footer-tip">💡 Select any text on a webpage to get started!</p>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>
